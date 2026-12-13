@@ -1,0 +1,4 @@
+Kernel headers the athn driver needs that OpenIndiana does not install
+in /usr/include (net80211, MAC provider, Wi-Fi ioctl).  Copied unchanged
+from illumos-gate commit f71cb08e8c5374aa4a586f79dfa43fb38dc2dab3, the
+build the laptop and the VM both run.  CDDL, see the notices in each file.

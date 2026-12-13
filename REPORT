@@ -1,0 +1,73 @@
+Reporting how athn works on your machine
+========================================
+
+Every report helps, including "it works": athn has been tested on one
+laptop only, and each card has its own calibration data.
+
+Paste one block at a time into a bash terminal (the OpenIndiana
+default) and press Enter. Start with this on its own, and type your
+password:
+
+  sudo -v
+
+
+1. Turn on the detailed log
+---------------------------
+  echo 'athn_debug/W 1' | sudo mdb -kw
+
+This lasts until the next reboot. To have the detailed log from boot
+(for example if attach fails, or the problem happens at boot), add it
+to /etc/system and reboot instead:
+
+  echo 'set athn:athn_debug = 1' | sudo tee -a /etc/system
+  sudo reboot
+
+
+2. Make the problem happen
+--------------------------
+Do what went wrong again: join the network, copy a file, wait for the
+link to drop, and so on. If everything works, just join your network
+and use it for a few minutes.
+
+
+3. Write the report
+-------------------
+This block writes everything into one file, athn-report.txt, in your
+home folder. It takes about half a minute.
+
+  ( echo "== date"; date
+    echo "== uname"; uname -a
+    echo "== release"; cat /etc/release
+    echo "== module"; modinfo | grep athn
+    echo "== athn_debug"; echo 'athn_debug/D' | sudo mdb -k
+    echo "== driver aliases"; grep athn /etc/driver_aliases
+    echo "== device"; prtconf -pv | grep -i -B12 -A4 'vendor-id: *0000168c'
+    echo "== device binding"; prtconf -vD | grep -A45 'driver name: athn'
+    echo "== links"; dladm show-link
+    echo "== show-wifi"; dladm show-wifi
+    echo "== scan-wifi"; sudo dladm scan-wifi athn0
+    echo "== network services"; svcs network/physical
+    echo "== interfaces"; ifconfig -a
+    echo "== driver log"; grep ' athn: ' /var/adm/messages | tail -500
+    echo "== other athn0 lines"; grep athn0 /var/adm/messages | grep -v ' athn: ' | grep -v truncating | tail -60
+  ) > ~/athn-report.txt 2>&1
+  ls -l ~/athn-report.txt
+
+Then attach ~/athn-report.txt to your message on the OpenIndiana
+mailing list or to an issue on athn's GitHub page, with a few words
+on what you did and what happened (or that it all worked).
+
+The file has your machine's network names, its MAC address and the
+nearby networks' names. Remove anything you don't want to share before
+sending it.
+
+
+4. Back to the quiet log
+------------------------
+  echo 'athn_debug/W 0' | sudo mdb -kw
+
+If you used /etc/system in step 1, also remove the line there (it
+takes effect at the next reboot):
+
+  sudo sed -i '/^set athn:athn_debug/d' /etc/system
+  grep athn /etc/system

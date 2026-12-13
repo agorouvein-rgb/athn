@@ -1,0 +1,57 @@
+eepromVersion 2 templateVersion 4 mac f4:b7:e2:9a:81:57 custData "h116-041-f0000"
+base: regDmn 0x006c 0x001f txrxMask 0x33 (tx 0x3 rx 0x3) opFlags 0x03 eepMisc 0x00 rfSilent 0x2d btOptions 0x00 deviceCap 0x00 deviceType 5 pwrTableOffset 0
+  tuning caps 87 0, featureEnable 0x7d, miscConfiguration 0x22, eepromWriteEnableGpio 6 wlanDisableGpio 0 wlanLedGpio 8 rxBandSelectGpio 255 txrxgain 0x11 swreg 0x121e4276
+modal2G: antCtrlCommon 0x00400550 antCtrlCommon2 0x00022222 antCtrlChain 0x0150 0x0150 0x0010
+  xatten1DB 0 0 0, xatten1Margin 0 0 0, tempSlope 25, voltSlope 0
+  spurChans 180 100 140 164 0, noiseFloorThreshCh -1 0 0, quick_drop 0
+  xpaBiasLvl 0, txFrameToDataStart 14, txFrameToPaOn 14, txClip 3, antennaGain 0, switchSettling 44, adcDesiredSize -30
+  txEndToXpaOff 0, txEndToRxOn 2, txFrameToXpaOn 14, thresh62 28, papdRateMaskHt20 0x0800ffff, Ht40 0x0800ffff, switchcomspdt 0x0353, xlna_bias_strength 0
+base_ext1: ant_div_control 0x00 misc_enable 0x00 quick_drop_low 0 high 0 tempslopextension 45 50 55 55 60 55 55 58
+2G cal piers (MHz): 2412 2437 2462
+  chain 0: [ref -21 volt 0 temp 148 nfCal 0 nfPwr 0 rxTemp 0] [ref -20 volt 0 temp 149 nfCal 0 nfPwr 0 rxTemp 0] [ref -16 volt 0 temp 148 nfCal 0 nfPwr 0 rxTemp 0]
+  chain 1: [ref -17 volt 0 temp 152 nfCal 0 nfPwr 0 rxTemp 0] [ref -17 volt 0 temp 151 nfCal 0 nfPwr 0 rxTemp 0] [ref -16 volt 0 temp 151 nfCal 0 nfPwr 0 rxTemp 0]
+  chain 2: [ref 0 volt 0 temp 0 nfCal 0 nfPwr 0 rxTemp 0] [ref 0 volt 0 temp 0 nfCal 0 nfPwr 0 rxTemp 0] [ref 0 volt 0 temp 0 nfCal 0 nfPwr 0 rxTemp 0]
+2G target power freqs: CCK 2412 2472 OFDM 2412 2437 2472 HT20 2412 2437 2472 HT40 2412 2437 2452
+  CCK dBm: [17.0 17.0 17.0 17.0] [17.0 17.0 17.0 17.0]
+  OFDM dBm: [17.0 17.0 16.0 15.0] [17.0 17.0 16.0 15.0] [17.0 17.0 16.0 15.0]
+  HT20 dBm: [17.0 17.0 17.0 16.0 15.0 14.0 17.0 16.0 15.0 13.0 0.0 0.0 0.0 0.0] [17.0 17.0 17.0 16.0 15.0 14.0 17.0 16.0 15.0 13.0 0.0 0.0 0.0 0.0] [17.0 17.0 17.0 16.0 15.0 14.0 17.0 16.0 15.0 13.0 0.0 0.0 0.0 0.0]
+modal5G: antCtrlCommon 0x00800880 antCtrlCommon2 0x00022222 antCtrlChain 0x0150 0x0150 0x0050
+  xatten1DB 0 0 0, xatten1Margin 0 0 0, tempSlope 55, voltSlope 0
+  spurChans 80 144 176 192 200, noiseFloorThreshCh -1 0 0, quick_drop 0
+  xpaBiasLvl 0, txFrameToDataStart 14, txFrameToPaOn 14, txClip 3, antennaGain 0, switchSettling 45, adcDesiredSize -30
+  txEndToXpaOff 0, txEndToRxOn 2, txFrameToXpaOn 14, thresh62 28, papdRateMaskHt20 0x0cf0e0e0, Ht40 0x6cf0e0e0, switchcomspdt 0x0393, xlna_bias_strength 0
+5G cal piers (MHz): 5180 5240 5320 5500 5620 5700 5745 5825
+which parts the OTP changed vs the h116 template:
+  eepromVersion            off 0x000 size    1  changed by OTP: 0
+  templateVersion          off 0x001 size    1  changed by OTP: 0
+  macAddr                  off 0x002 size    6  changed by OTP: 6
+  custData                 off 0x008 size   20  changed by OTP: 0
+  baseEepHeader            off 0x01c size   25  changed by OTP: 10
+  modalHeader2G            off 0x035 size   71  changed by OTP: 30
+  base_ext1                off 0x07c size   14  changed by OTP: 8
+  calFreqPier2G            off 0x08a size    3  changed by OTP: 0
+  calPierData2G            off 0x08d size   54  changed by OTP: 12
+  calTarget_freqbin_Cck    off 0x0c3 size    2  changed by OTP: 0
+  calTarget_freqbin_2G     off 0x0c5 size    3  changed by OTP: 0
+  calTarget_freqbin_2GHT20 off 0x0c8 size    3  changed by OTP: 0
+  calTarget_freqbin_2GHT40 off 0x0cb size    3  changed by OTP: 1
+  calTargetPowerCck        off 0x0ce size    8  changed by OTP: 0
+  calTargetPower2G         off 0x0d6 size   12  changed by OTP: 3
+  calTargetPower2GHT20     off 0x0e2 size   42  changed by OTP: 21
+  calTargetPower2GHT40     off 0x10c size   42  changed by OTP: 21
+  ctlIndex_2G              off 0x136 size   12  changed by OTP: 0
+  ctl_freqbin_2G           off 0x142 size   48  changed by OTP: 18
+  ctlPowerData_2G          off 0x172 size   48  changed by OTP: 48
+  modalHeader5G            off 0x1a2 size   71  changed by OTP: 21
+  base_ext2                off 0x1e9 size   14  changed by OTP: 2
+  calFreqPier5G            off 0x1f7 size    8  changed by OTP: 7
+  calPierData5G            off 0x1ff size  144  changed by OTP: 32
+  calTarget_freqbin_5G     off 0x28f size    8  changed by OTP: 0
+  calTarget_freqbin_5GHT20 off 0x297 size    8  changed by OTP: 0
+  calTarget_freqbin_5GHT40 off 0x29f size    8  changed by OTP: 1
+  calTargetPower5G         off 0x2a7 size   32  changed by OTP: 24
+  calTargetPower5GHT20     off 0x2c7 size  112  changed by OTP: 72
+  calTargetPower5GHT40     off 0x337 size  112  changed by OTP: 52
+  ctlIndex_5G              off 0x3a7 size    9  changed by OTP: 0
+  ctl_freqbin_5G           off 0x3b0 size   72  changed by OTP: 40
+  ctlPowerData_5G          off 0x3f8 size   72  changed by OTP: 72

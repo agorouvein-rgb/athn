@@ -1,0 +1,21 @@
+---- 3c-1 + 3c-2 on simulated registers ----
+stage 3c-1: board values, opmode and channel tuning for 2412 MHz
+delta slope: TIMING3 0xa9d27f6b, SGI_DELTA 0x0004c6b3
+spur: CCK_SPUR_MIT 0x40000014, TIMING4 0x04900000, SPUR_REG 0x00000028
+board: featureEnable 0x7d, misc 0x22, regulator programmed (PMU1 0x121e4276), tuning caps set (XTAL 0x57ae2900)
+board: SWITCH_COM 0x00400550, COM_2 0x00022222, CHAIN_0 0x00000150, CHAIN_1 0x00000150, GLB_CONTROL 0x00003531
+board: thermometer 0, OTP word 1 0x00000000 (ko 0, kg 0), THERM_ADC_3 0x00010000, RXTX4 ch0 0x70000000 ch1 0x60000000
+opmode: STA_ID0 0x9ae2b7f4, STA_ID1 0x98805781, DEF_ANTENNA 0x1, CFG 0x00000000
+channel: 2412 MHz, channelSel 0xa0cccc, SYNTH_CONTROL 0x20000000, SYNTH7 0xc2833330
+after channel tuning: AR_RTC_STATUS 0x00000002 (on)
+stage 3c-2: PHY on, calibration and noise floor at 2412 MHz
+PHY active (synth delay 2200 x 100 ns), AR_PHY_ACTIVE 0x00000001
+cal: RTT enabled, history cleared (0 of 12 entries timed out)
+cal: AGC calibration completed (AGC_CONTROL 0x00058d58), CL cal on, TX IQ cal on
+cal: manual peak-detect cal done, caldac chain0 63 chain1 63 (RXRF_AGC 0xc1f80000 0xc1f80000)
+cal: TX IQ status chain0 0x00000000 (ok, 0 gains) chain1 0x00000000 (ok); coefficients not applied yet
+cal: carrier-leak cal did NOT succeed (AGC_CONTROL 0x00058d58)
+after reset: AR_RTC_STATUS 0x00000002 (on)
+NF reading 1 (after ~0 ms): chain0 0 dBm, chain1 0 dBm (raw 0, 0; CCA_0 0x00021f9c, CCA_1 0x0000019c)
+NF reading 2 (after ~0 ms): chain0 0 dBm, chain1 0 dBm (raw 0, 0; CCA_0 0x00021f9c, CCA_1 0x0000019c)
+NF reading 3 (after ~0 ms): chain0 0 dBm, chain1 0 dBm (raw 0, 0; CCA_0 0x00021f9c, CCA_1 0x0000019c)

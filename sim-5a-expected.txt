@@ -1,0 +1,58 @@
+interrupt types supported: 0x3 fixed MSI
+interrupt: fixed (INTx), priority 5, capabilities 0x10
+TX: hardware queue 3 (ath9k VO), 16 buffers, status ring of 64 at 0x00041000, regulatory domain 0x006c, TX chainmask 0x3
+TX power ch 6 (2437 MHz), 0.5 dB units per chain: OFDM 6-24 25 (cal 34), CCK 1 Mb/s 26 (cal 34), HT20 MCS0 27 (cal 34); CTL 0xe2, antenna gain 0, limit 40, max 33; 22 register writes, rate registers read back OK
+TX power ch 6 registers: a3c0 19191919 a3c4 19191919 a3c8 1a1a001a a3cc 1a1a1a1a a3d0 1b1b1b1b a3d4 1b1b1b1b a3e0 191a191a a3e4 00001a1b; a420 ffec01ce b420 ffef0000 a43c 00100095 80e8 3f3f1a1a
+RX on: filter 0x00080017, CR 0x00000000, DIAG_SW 0x00000000, HP/LP buffers 16/32
+interrupts on: IER 0x00000001, IMR 0x81800035, IMR_S2 0x00010000, async enable/mask 0x00000002/0x00000002, sync enable/mask 0x00023f60/0x00023f60, RIMT 0x07d001f4
+ch  6 (2437 MHz) NF 0/0: 6 ok (6 beacon, 0 probe-resp, 0 other mgmt, 0 ctl, 0 data), 0 CRC, 0 PHY, 0 other err, 0 bad desc; 2 new BSS; MIB beacons 0, FCS errors 0
+ch  6 interrupts: 6 claimed (RX HP 0, RX LP 6, RX EOL 0, RX ORN 0, BB watchdog 0, fatal 0, sync 0), 5 not ours, 0 empty; 0 frame(s) left after the dwell
+scan: 2 network(s) heard
+  6c:cd:d6:03:7f:6a ch  6 (heard best on  6) rssi  72 dB (~-23 dBm) x4   secured "Home-2.4G"
+  aa:bb:cc:00:00:01 ch  6 (heard best on  6) rssi  22 dB (~-73 dBm) x2   open "OpenCafe"
+scan: 6 interrupts, 6 good frames, 0 frame(s) collected after a dwell instead of by interrupt
+registered with net80211 and the MAC layer: Wi-Fi link athn0, address f4:b7:e2:9a:81:57, 2.4 GHz channels 1-11, current channel 1
+SIM === scan request (dladm scan-wifi, link closed), state INIT, hw_on 0
+TX power ch 1 (2412 MHz), 0.5 dB units per chain: OFDM 6-24 20 (cal 34), CCK 1 Mb/s 26 (cal 34), HT20 MCS0 18 (cal 34); CTL 0xe2, antenna gain 0, limit 40, max 32; 22 register writes, rate registers read back OK
+scan #1 started (from INIT, chip woken for the scan)
+TX power ch 2 (2417 MHz), 0.5 dB units per chain: OFDM 6-24 25 (cal 34), CCK 1 Mb/s 26 (cal 34), HT20 MCS0 27 (cal 34); CTL 0xe2, antenna gain 0, limit 40, max 33; 22 register writes, rate registers read back OK
+first TX: 42-byte probe request on ch 2, queue 3, descriptor at 0x00031000: ctl10 0000ea51 ctl11 013f002e ctl12 01000000 ctl13 00018000 ctl14 0000001b ctl15 0000023a ctl19 20000000 ctl20 3f000000
+TX power ch 3 (2422 MHz), 0.5 dB units per chain: OFDM 6-24 25 (cal 34), CCK 1 Mb/s 26 (cal 34), HT20 MCS0 27 (cal 34); CTL 0xe2, antenna gain 0, limit 40, max 33; 22 register writes, rate registers read back OK
+TX power ch 4 (2427 MHz), 0.5 dB units per chain: OFDM 6-24 25 (cal 34), CCK 1 Mb/s 26 (cal 34), HT20 MCS0 27 (cal 34); CTL 0xe2, antenna gain 0, limit 40, max 33; 22 register writes, rate registers read back OK
+TX power ch 5 (2432 MHz), 0.5 dB units per chain: OFDM 6-24 25 (cal 34), CCK 1 Mb/s 26 (cal 34), HT20 MCS0 27 (cal 34); CTL 0xe2, antenna gain 0, limit 40, max 33; 22 register writes, rate registers read back OK
+TX power ch 7 (2442 MHz), 0.5 dB units per chain: OFDM 6-24 25 (cal 34), CCK 1 Mb/s 26 (cal 34), HT20 MCS0 27 (cal 34); CTL 0xe2, antenna gain 0, limit 40, max 33; 22 register writes, rate registers read back OK
+TX power ch 8 (2447 MHz), 0.5 dB units per chain: OFDM 6-24 25 (cal 34), CCK 1 Mb/s 26 (cal 34), HT20 MCS0 27 (cal 34); CTL 0xe2, antenna gain 0, limit 40, max 33; 22 register writes, rate registers read back OK
+TX power ch 9 (2452 MHz), 0.5 dB units per chain: OFDM 6-24 25 (cal 34), CCK 1 Mb/s 26 (cal 34), HT20 MCS0 27 (cal 34); CTL 0xe2, antenna gain 0, limit 40, max 33; 22 register writes, rate registers read back OK
+TX power ch 10 (2457 MHz), 0.5 dB units per chain: OFDM 6-24 25 (cal 34), CCK 1 Mb/s 26 (cal 34), HT20 MCS0 24 (cal 34); CTL 0xe2, antenna gain 0, limit 40, max 32; 22 register writes, rate registers read back OK
+TX power ch 11 (2462 MHz), 0.5 dB units per chain: OFDM 6-24 25 (cal 34), CCK 1 Mb/s 26 (cal 34), HT20 MCS0 27 (cal 34); CTL 0xe2, antenna gain 0, limit 40, max 33; 22 register writes, rate registers read back OK
+scan #1 finished (now INIT): 11 channel(s), 26 good frames received, 26 passed to net80211, 0 dropped (queue full); fatal interrupts so far 0
+scan #1 transmit: 11 probe request(s) sent, 11 completed OK (no ACK expected); 5 probe response(s) heard, 5 of them to us; 0 PCI sync event(s) (0 PERR) during the scan; settings: tx_enable 1 perr_fatal 0 pcie_ro 1 pcie_serdes 0 pcie_aspm 1 pci_cls 0
+TX totals: sent 11, done 11 (no-ACK OK 11, ACKed 0, retries exceeded 0, filtered 0, FIFO underrun 0, other error 0), bad status 0, dropped 0 (+0 not probe requests), lost at reset 0, power read-back errors 0; transmit on (0 not sent while off); 0 PCI sync event(s) so far
+SIM scan done after 275 ticks (flags cleared): state INIT, hw_on 0, scan_hw 0, awake 0, flags 0x40000
+SIM   node 6c:cd:d6:03:7f:6a essid "Home-2.4G" chan 6 rssi 72 capinfo 0x11
+SIM   node aa:bb:cc:00:00:01 essid "OpenCafe" chan 6 rssi 22 capinfo 0x1
+SIM   node 02:00:00:00:00:09 essid "" chan 11 rssi 10 capinfo 0x11
+SIM   node 00:11:22:33:44:55 essid "HomeNet" chan 1 rssi 40 capinfo 0x11
+SIM   node 00:00:00:00:00:00 essid "" chan 65535 rssi 0 capinfo 0x0
+link started (#1): channel 1, NF 0/0, receive and interrupts on, IMR 0x81800035
+SIM === scan request (scan with the link open), state INIT, hw_on 1
+scan #2 started (from INIT)
+scan #2 finished (now INIT): 11 channel(s), 26 good frames received, 26 passed to net80211, 0 dropped (queue full); fatal interrupts so far 0
+scan #2 transmit: 11 probe request(s) sent, 11 completed OK (no ACK expected); 5 probe response(s) heard, 5 of them to us; 0 PCI sync event(s) (0 PERR) during the scan; settings: tx_enable 1 perr_fatal 0 pcie_ro 1 pcie_serdes 0 pcie_aspm 1 pci_cls 0
+TX totals: sent 22, done 22 (no-ACK OK 22, ACKed 0, retries exceeded 0, filtered 0, FIFO underrun 0, other error 0), bad status 0, dropped 0 (+0 not probe requests), lost at reset 0, power read-back errors 0; transmit on (0 not sent while off); 0 PCI sync event(s) so far
+SIM scan done after 275 ticks (flags cleared): state INIT, hw_on 1, scan_hw 0, awake 1, flags 0x40000
+SIM   node 6c:cd:d6:03:7f:6a essid "Home-2.4G" chan 6 rssi 72 capinfo 0x11
+SIM   node aa:bb:cc:00:00:01 essid "OpenCafe" chan 6 rssi 22 capinfo 0x1
+SIM   node 02:00:00:00:00:09 essid "" chan 11 rssi 10 capinfo 0x11
+SIM   node 00:11:22:33:44:55 essid "HomeNet" chan 1 rssi 40 capinfo 0x11
+SIM   node 00:00:00:00:00:00 essid "" chan 65535 rssi 0 capinfo 0x0
+link stopped: while running 32 good frames (27 beacons), 0 CRC, 0 PHY, 0 bad desc; 32 interrupts (RX EOL 0, RX ORN 0, BB watchdog 0, fatal 0), 47 not ours; 58 passed to net80211 in all, 0 frame(s) to send dropped
+SIM after stop: hw_on 0 awake 0 running 0 IER 0x0, tid 0
+scan #3 started (from INIT, chip woken for the scan)
+SIM detach during a scan: state SCAN chans 3 hw_on 1
+scan #3 finished (now INIT): 3 channel(s), 3 good frames received, 3 passed to net80211, 0 dropped (queue full); fatal interrupts so far 0
+scan #3 transmit: 3 probe request(s) sent, 3 completed OK (no ACK expected); 1 probe response(s) heard, 1 of them to us; 0 PCI sync event(s) (0 PERR) during the scan; settings: tx_enable 1 perr_fatal 0 pcie_ro 1 pcie_serdes 0 pcie_aspm 1 pci_cls 0
+TX totals: sent 25, done 25 (no-ACK OK 25, ACKed 0, retries exceeded 0, filtered 0, FIFO underrun 0, other error 0), bad status 0, dropped 0 (+0 not probe requests), lost at reset 0, power read-back errors 0; transmit on (0 not sent while off); 0 PCI sync event(s) so far
+SIM end: scans 3, passed up 61, dropped 0, softints 54, timeouts armed 25, mac_rx 0, tx dropped 0, awake 0
+SIM TX: 25 frames sent by the fake chip, 0 bad descriptors, 0 FIFO overflows, 11 probe responses delivered
+SIM: line calls claimed 67, unclaimed 0, shared-line probes 101 (all unclaimed), RXEOL raised 0, max consecutive 1, mutex held at end 0

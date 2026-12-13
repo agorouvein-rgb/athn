@@ -1,0 +1,11 @@
+athn_ath9k.c is generated from Linux ath9k (torvalds/linux 09a36f3815fa;
+6b-16 and earlier: 9437ee8b6cf6, the same output for the parts they had):
+
+    cd gen && python3 gen.py <linux>/drivers/net/wireless/ath && mv athn_ath9k.c ..
+
+gen.py copies the listed ath9k functions, macros, enums and structs
+verbatim (extract.py finds whole definitions by name) and appends
+entry.c, athn's own entry points.  ../ath9k/*.h and ../reg.h are
+unchanged copies of ath9k's headers; ../compat/ and athn_ath9k_compat.h
+supply the little of the Linux environment the copied code needs.
+ISC licence (see the notice at the top of athn_ath9k.c).

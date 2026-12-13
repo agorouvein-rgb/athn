@@ -1,0 +1,83 @@
+Host simulation of athn's TX path (stage 6b-7c): gen_sim.py takes the
+definitions of athn.c and the real TX / A-MPDU functions by name
+(extract.py), mock.c adds a mock chip (8 queue entries, chained
+descriptors, one status per unit, lazy link reads for the stale buffer),
+a mock AP (block-ack scoreboard per TID) and the checks: every frame
+acked or given up exactly once, Retry bit on every resend, payload and
+descriptors intact, window <= 64 from the lowest unfinished frame, no
+write to a buffer the chip may still read, BARs never past an
+unfinished frame, no buffer leak, no stall.
+
+  ILLUMOS=~/illumos sim/build.sh athn.c ./sim
+  sim/matrix.sh ./sim        # 55 runs
+  sim/sweep.sh ./sim 300     # random parameters
+  ./sim -1 0 0 64 0 0 10     # unit test: a BAR waits for a lower frame
+Arguments: seed frames loss% ap-window reset/100000 plain/1000 retry
+session-end-at depth tids chip%.
+
+6b-8: rate runs with the real rate choice (athn_rc_feedback() and the
+athn_rc8_*() functions extracted too).  The chip sends each unit at the
+rates of its series, loses each subframe per try with a rate-dependent
+chance (linear in Mb/s through MCS7, MCS13 and MCS15), keeps an airtime
+clock for ddi_get_lbolt(); TID 0 is kept full.
+
+  ILLUMOS=~/illumos sim/build.sh athn.c ./simrc --rc
+  ./simrc rc seed secs 35/20/5 [60/30/5] [90/70/10] [rc_ampdu] [series] \
+      [fade] [verbose]
+Loss in % at MCS15/MCS13/MCS7; a second and third triple take over at
+1/3 and 2/3 of the time ("-" = none).  fade 1: each try's loss times
+0.5-1.5; fade 2: also later subframes of an A-MPDU lose more and single
+frames less.  Prints goodput, rate changes (after the first 10 s, most in
+a 5 s window), subframes sent again, probes, half-seconds at each rate.
+simrc without "rc" runs the TX checks above with the real rate choice.
+SIMFLAGS="-DATHN_RC8_MIN=.. -DATHN_RC8_HOLD=.. -DATHN_RC8_DOWN=.."
+overrides those constants for a sweep.
+
+6b-9: rc_main also takes [start_hi] [ping] [sprobe] after [verbose]:
+start_hi 1 = start at the top MCS (driver default), 0 = MCS1 (6b-8);
+ping 1 = one frame per 20 ms of air time instead of a full queue (only
+singles, as a ping test); sprobe = athn_rc_sprobe (0 = 6b-8, no single
+probes).  Each run prints a "start" line (start rate, single probes,
+intervals with an up-step refused under 50%, fast step-downs that
+waited for 32 subframes, seconds to the first MCS13+) and fails if the
+rate ever steps up to a rate under 50% smoothed success.
+  sim/rcmatrix9.sh ./simrc 40 [start_hi] [ping]   # 5 seeds x 6 losses x fade 1/2
+  ./simrc rc 1 15 35/20/5 - - 1 1 1 0 0 1 4       # ping from MCS1
+
+6b-10: SIMKEY=1 in the environment makes 2 of every 3 TID-queue frames
+"encrypted by the chip" (key entry 4, as athn_send() with hardware CCMP
+TX).  The mock then checks that every descriptor of such a frame (first
+send, resends, frames sent alone, stale-buffer copies) carries the key
+entry and the 8-byte MIC, and for every A-MPDU that aggr_len equals the
+subframes' lengths with FCS, MIC, pads and delimiters.
+  SIMKEY=1 sim/matrix.sh ./sim
+  SIMKEY=1 sim/sweep.sh ./sim 400
+
+6b-11: SIMDSEP=1 puts every TX descriptor in the separate descriptor
+block (athn_tx_dsep 1), SIMDSEP=2 picks the place at random for each
+frame, so queued frames and chains mix both places.  The mock follows
+each slot's place for links, QTXDP and descriptor writes, and fails on
+an address in the wrong place.  The summary line starts "[dsep n]".
+  SIMDSEP=2 sim/matrix.sh ./sim
+  SIMKEY=1 SIMDSEP=2 sim/sweep.sh ./sim 200
+
+6b-14: SIMW40=1 puts every MCS code on 40 MHz (ATHN_RC_W40, 0x20): the
+mock fails if an MCS series of a descriptor lacks w40 (or a legacy one
+has it), if the hardware rate keeps the SGI/W40 flag bits, or if a first
+or middle subframe plus its delimiters is under 256 bytes or under the
+AP's 4 us start spacing at the first series' rate (the mock's own 20/40
+MHz table).  In rc runs the loss stays by MCS (20 MHz kb/s), airtime and
+the 4 ms caps use the 40 MHz rates; prints "[w40: series n, delimiter
+checks n]".  Plain runs print exactly what 6b-13's did.
+  SIMW40=1 sim/matrix.sh ./sim
+  SIMW40=1 SIMKEY=1 sim/sweep.sh ./sim 150
+  SIMW40=1 ./simrc rc 1 20 35/20/5 - - 1 1 1 0
+
+6b-15: gen_sim.py also extracts athn_aq_tries(), athn_wh_start(),
+athn_wh_end() and athn_tx_lowroom().  SIMHOLD=1 adds "[hold: ...]" to
+the summary line: head waits for the window (held by a frame being sent
+again), A-MPDUs ended at the window with its start in flight, empty-queue
+ends (the mock's clock ticks per gethrtime() call, so the us are not
+airtime).  Plain runs print what 6b-14's did with athn_ampdu_max 32 and
+athn_ampdu_qmax 64; the 6b-15 defaults (64/128) change the numbers.
+  SIMHOLD=1 ./sim 1 3000 20 64 0 0 10 0 2 1 5

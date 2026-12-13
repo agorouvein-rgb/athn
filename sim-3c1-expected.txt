@@ -1,0 +1,10 @@
+---- 3c-1 on simulated registers ----
+stage 3c-1: board values, opmode and channel tuning for 2412 MHz
+delta slope: TIMING3 0xa9d27f6b, SGI_DELTA 0x0004c6b3
+spur: CCK_SPUR_MIT 0x40000014, TIMING4 0x04900000, SPUR_REG 0x00000028
+board: featureEnable 0x7d, misc 0x22, regulator programmed (PMU1 0x121e4276), tuning caps set (XTAL 0x57ae2900)
+board: SWITCH_COM 0x00400550, COM_2 0x00022222, CHAIN_0 0x00000150, CHAIN_1 0x00000150, GLB_CONTROL 0x00003531
+board: thermometer 0, OTP word 1 0x00000000 (ko 0, kg 0), THERM_ADC_3 0x00010000, RXTX4 ch0 0x70000000 ch1 0x60000000
+opmode: STA_ID0 0x9ae2b7f4, STA_ID1 0x98805781, DEF_ANTENNA 0x1, CFG 0x00000000
+channel: 2412 MHz, channelSel 0xa0cccc, SYNTH_CONTROL 0x20000000, SYNTH7 0xc2833330
+after channel tuning: AR_RTC_STATUS 0x00000002 (on)

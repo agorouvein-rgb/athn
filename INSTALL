@@ -1,0 +1,180 @@
+Installing athn 0.1 on OpenIndiana Hipster
+==========================================
+
+For a machine with an AR9462 card (PCI ID 168c:0034), running an
+up-to-date OpenIndiana Hipster (amd64). You need the file
+athn-0.1.tar.gz in your home folder and, for step 2, a working network
+connection (an Ethernet cable is easiest).
+
+Paste one block at a time into a bash terminal (the OpenIndiana
+default) and press Enter. Start with this on its own, and type your
+password:
+
+  sudo -v
+
+To check that the card is there and is the right one (prints one line
+with 168c,34 when it is):
+
+  prtconf -pv | grep -i 'compatible.*168c,34' | head -1
+
+
+1. A new boot environment (recommended)
+---------------------------------------
+This makes a copy of your system to test in. Removing athn is then one
+command and a reboot (step 6). It records the name of your current
+boot environment in ~/athn-be-before.txt first.
+
+  beadm list -H | awk -F';' '$3 ~ /N/ {print $1}' > ~/athn-be-before.txt
+  cat ~/athn-be-before.txt
+  sudo beadm create athn-test
+  sudo beadm activate athn-test
+
+The cat line prints the name of your current boot environment. Then
+reboot:
+
+  sudo reboot
+
+After the reboot, "sudo -v" again. "beadm list" should show athn-test
+with NR in the Active column.
+
+
+2. Build tools
+--------------
+GCC, GNU make, the system headers and the linker. This is an 800 MB
+download and pkg needs a lot of memory while it installs: close Firefox
+and other large programs first (on the author's 8 GB laptop, with
+Firefox open, the desktop ran out of memory and parts of it crashed).
+
+  sudo pkg install build-essential
+
+("No updates necessary" means they are already installed. If pkg was
+interrupted, run the same line again: it finishes the job.)
+
+
+3. Build
+--------
+The build needs only what is in the tarball (inc/ has the illumos
+kernel headers OpenIndiana doesn't install). It takes a minute or two.
+It happens in ~/athn-build/athn, so nothing else in your home folder is
+touched; the rm line only matters when you build a newer version later.
+
+  mkdir -p ~/athn-build
+  cd ~/athn-build
+  rm -rf athn
+  tar xzf ~/athn-0.1.tar.gz
+  cd athn
+  gmake
+  ls -l athn
+
+The last line should list the module file "athn" (about 300 KB).
+
+
+4. Install
+----------
+  sudo mkdir -p /usr/kernel/drv/amd64
+  sudo cp ~/athn-build/athn/athn /usr/kernel/drv/amd64/athn
+  sudo add_drv -i '"pciex168c,34" "pci168c,34"' athn
+  sleep 10
+  grep athn /etc/driver_aliases
+  dladm show-link | grep athn
+  grep athn /var/adm/messages | grep -e 'attach complete' -e 'attach FAILED' | tail -1
+
+You should see:
+- two alias lines: athn "pciex168c,34" and athn "pci168c,34"
+- a link athn0 of class phys
+- "athn 0.1 (stage 6b-18) attach complete: AR9462 v2.0, PCI subsystem
+  ..., MAC ..., EEPROM regdomain ..."
+
+If the last line says "attach FAILED", or nothing is printed, please
+send a report (see REPORT) and go to step 6.
+
+
+5. Join a network
+-----------------
+Unplug the Ethernet cable now, and keep it out until the ping at the
+end of this step works.
+
+OpenIndiana's desktop install manages the network with NWAM. Check:
+
+  svcs network/physical
+
+Most machines show "online" for network/physical:nwam: then skip the
+next block. Only if it shows "online" for network/physical:default
+(networking set up by hand), let NWAM take over for the test; this
+replaces your manual setup until you switch back at the end of this
+step:
+
+  sudo svcadm disable network/physical:default
+  sleep 5
+  sudo svcadm enable network/physical:nwam
+
+NWAM doesn't notice a network link that appears while it is running,
+so restart it once now that athn0 exists, and give it a minute:
+
+  sudo svcadm restart network/physical:nwam
+  sleep 60
+  nwamadm list | grep athn0
+
+The last line should show ncu:phys and ncu:ip lines for athn0. Then:
+
+  sudo dladm scan-wifi athn0 > /dev/null
+  sleep 5
+  sudo nwamadm select-wifi athn0
+
+Pick your network by its number in the list and type its password.
+Wait a minute, then check the connection and ping your router:
+
+  sleep 60
+  dladm show-wifi
+  ping -s $(netstat -rn -f inet | awk '$1 == "default" {print $2; exit}') 56 5
+
+"dladm show-wifi" should say "connected" with your network's name, and
+the ping should get replies. To see what athn logged:
+
+  grep ' athn: ' /var/adm/messages | tail -10
+
+You can plug the cable back in now. NWAM then switches to the wired
+network, which can take a minute; if the network doesn't come back,
+restart NWAM once more and wait a minute:
+
+  sudo svcadm restart network/physical:nwam
+  sleep 60
+
+To go back to manual networking later (only if you switched above):
+
+  sudo svcadm disable network/physical:nwam
+  sleep 5
+  sudo svcadm enable network/physical:default
+
+
+6. Uninstall
+------------
+If you made the boot environment in step 1, go back to the one you had
+before and reboot. athn is not in it.
+
+  sudo beadm activate $(cat ~/athn-be-before.txt)
+  sudo reboot
+
+After the reboot, the test copy can be deleted:
+
+  sudo beadm destroy -F athn-test
+
+Without a boot environment, remove the driver by hand. NWAM is stopped
+for a moment so that it lets go of athn0:
+
+  sudo svcadm disable network/physical:nwam
+  sleep 5
+  sudo ifconfig athn0 unplumb 2>/dev/null
+  sleep 3
+  sudo rem_drv athn
+  sudo rm /usr/kernel/drv/amd64/athn
+  sudo svcadm enable network/physical:nwam
+
+
+Updating to a newer athn
+------------------------
+Build the new version as in step 3, then copy the module over the old
+one and reboot:
+
+  sudo cp ~/athn-build/athn/athn /usr/kernel/drv/amd64/athn
+  sudo reboot
